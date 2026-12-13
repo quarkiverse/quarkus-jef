@@ -9,6 +9,24 @@
 
 Quarkus - Java Embedded Framework is a Quarkus extension for the embedded hardware and low level interfaces.
 
+## Compatibility
+
+| JEF version | Quarkus version | Minimum Java version |
+|-------------|-----------------|----------------------|
+| 4.x (upcoming) | 4.0.x | 21 |
+| 3.0.2 | 3.21.x | 11 |
+
+The 4.x development branch is validated with:
+
+- Quarkus 4.0.2
+- Java 21
+- JVM and Native Image integration tests
+- Mandrel 25
+- Quarkus Ecosystem CI
+- Linux x86-64 CI runners
+
+The `3.x` branch is retained for Quarkus 3 compatibility.
+
 
 ## User Documentation
 
