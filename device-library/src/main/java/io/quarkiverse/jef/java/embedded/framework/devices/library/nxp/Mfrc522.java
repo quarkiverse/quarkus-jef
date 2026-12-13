@@ -187,8 +187,8 @@ public class Mfrc522 {
      * @return
      */
     StatusCode PCD_CalculateCRC(byte[] data, ///<
-            int length, ///<
-            byte[] resultOut, int from ///<
+    int length, ///<
+    byte[] resultOut, int from ///<
     ) throws IOException {
         PCD_WriteRegister(CommandReg, PCD_Idle.value); // Stop any active command.
         PCD_WriteRegister(DivIrqReg, (byte) 0x04); // Clear the CRCIRq interrupt request bit
@@ -490,8 +490,8 @@ public class Mfrc522 {
     }
 
     StatusCode PICC_REQA_or_WUPA(PICC_Command command, ///< The command to send - PICC_CMD_REQA or PICC_CMD_WUPA
-            byte[] bufferATQA, ///< The buffer to store the ATQA (Answer to request) in
-            int bufferSize ///< Buffer size, at least two bytes. Also number of bytes returned if STATUS_OK.
+    byte[] bufferATQA, ///< The buffer to store the ATQA (Answer to request) in
+    int bufferSize ///< Buffer size, at least two bytes. Also number of bytes returned if STATUS_OK.
     ) throws IOException {
         IntReference validBits = new IntReference(7);
 
@@ -947,12 +947,14 @@ public class Mfrc522 {
         return MIFARE_Write(blockAddr, buffer, 16);
     }
 
-    StatusCode PCD_MIFARE_Transceive(byte[] sendData, ///< Pointer to the data to transfer to the FIFO. Do NOT include the CRC_A.
+    StatusCode PCD_MIFARE_Transceive(byte[] sendData,
+            ///< Pointer to the data to transfer to the FIFO. Do NOT include the CRC_A.
             int sendLen) throws IOException {
         return PCD_MIFARE_Transceive(sendData, sendLen, false);
     }
 
-    StatusCode PCD_MIFARE_Transceive(byte[] sendData, ///< Pointer to the data to transfer to the FIFO. Do NOT include the CRC_A.
+    StatusCode PCD_MIFARE_Transceive(byte[] sendData,
+            ///< Pointer to the data to transfer to the FIFO. Do NOT include the CRC_A.
             int sendLen, ///< Number of bytes in sendData.
             boolean acceptTimeout ///< True => A timeout is also success
     ) throws IOException {
@@ -1132,8 +1134,8 @@ public class Mfrc522 {
     }
 
     void PICC_DumpMifareClassicToSerial(Uid uid, ///< Pointer to Uid struct returned from a successful PICC_Select().
-            PICC_Type piccType, ///< One of the PICC_Type enums.
-            MIFARE_Key key ///< Key A used for all sectors.
+    PICC_Type piccType, ///< One of the PICC_Type enums.
+    MIFARE_Key key ///< Key A used for all sectors.
     ) throws IOException {
         byte no_of_sectors = 0;
         switch (piccType) {
@@ -1353,7 +1355,8 @@ public class Mfrc522 {
         }
     }
 
-    void MIFARE_SetAccessBits(byte[] accessBitBuffer, ///< Pointer to byte 6, 7 and 8 in the sector trailer. Bytes [0..2] will be set.
+    void MIFARE_SetAccessBits(byte[] accessBitBuffer,
+            ///< Pointer to byte 6, 7 and 8 in the sector trailer. Bytes [0..2] will be set.
             byte g0, ///< Access bits [C1 C2 C3] for block 0 (for sectors 0-31) or blocks 0-4 (for sectors 32-39)
             byte g1, ///< Access bits C1 C2 C3] for block 1 (for sectors 0-31) or blocks 5-9 (for sectors 32-39)
             byte g2, ///< Access bits C1 C2 C3] for block 2 (for sectors 0-31) or blocks 10-14 (for sectors 32-39)
