@@ -51,19 +51,13 @@
             </plugin>
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.3</version>
                 <configuration>
-                    <systemProperties>
-                        <property>
-                            <name>java.embedded.framework.mode</name>
-                            <value>test</value>
-                        </property>
-                    </systemProperties>
+                    <systemPropertyVariables>
+                        <java.embedded.framework.mode>test</java.embedded.framework.mode>
+                    </systemPropertyVariables>
                     <excludes>
                         <exclude>io.quarkiverse.jef.java.embedded.framework.linux.core.jna.*</exclude>
                     </excludes>
-                    <!--suppress UnresolvedMavenProperty -->
-                    <!--<skipTests>${native.surefire.skip}</skipTests>-->
                 </configuration>
             </plugin>
         </plugins>
