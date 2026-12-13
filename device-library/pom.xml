@@ -8,10 +8,6 @@
     </parent>
     <artifactId>device-library</artifactId>
     <name>Java Embedded Framework - Device Library</name>
-    <properties>
-        <junit.version>5.11.4</junit.version>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>io.quarkiverse.jef</groupId>
@@ -32,7 +28,6 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
