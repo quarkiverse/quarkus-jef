@@ -29,7 +29,8 @@ jobs:
 
       - name: Build and test native executable
         run: |
-          mvn -B -ntp clean verify -Pit \
+          rm -rf "$HOME/.m2/repository/org/apache/maven/plugins/maven-enforcer-plugin/3.6.3"
+          mvn -B -U -ntp clean verify -Pit \
             -Dnative \
             -DskipITs=false \
             -Dnative.surefire.skip=false \
