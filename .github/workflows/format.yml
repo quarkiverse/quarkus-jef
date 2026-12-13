@@ -1,0 +1,40 @@
+name: Format Sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Format sources
+        run: mvn -B formatter:format
+
+      - name: Collect formatted files
+        run: |
+          mkdir -p "$RUNNER_TEMP/formatted-sources"
+          git diff --stat
+          git diff
+          git diff --binary > "$RUNNER_TEMP/formatted-sources/format.patch"
+          git diff --name-only -z --diff-filter=M |
+            xargs -0 -r cp --parents -t "$RUNNER_TEMP/formatted-sources"
+
+      - name: Upload formatted sources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: formatted-sources
+          path: ${{ runner.temp }}/formatted-sources
+          retention-days: 7
